@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Odbrojavanje</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f0f0;
+            margin-top: 100px;
+        }
+        #timer {
+            font-size: 48px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Odbrojavanje</h1>
+<div id="timer"></div>
+
+<script>
+    // Postavi datum završetka odbrojavanja (YYYY-MM-DD HH:MM:SS)
+    var countDownDate = new Date("2025-12-31 23:59:59").getTime();
+
+    // Ažuriraj svakih 1 sekundu
+    var x = setInterval(function() {
+        var now = new Date().getTime();
+        var distance = countDownDate - now;
+
+        // Izračunaj dane, sate, minute i sekunde
+        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        // Prikaži rezultat
+        document.getElementById("timer").innerHTML =
+            days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+
+        // Ako je odbrojavanje gotovo
+        if (distance < 0) {
+            clearInterval(x);
+            document.getElementById("timer").innerHTML = "Kraj!";
+        }
+    }, 1000);
+</script>
+
+</body>
+</html>
